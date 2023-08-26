@@ -3,6 +3,9 @@
 
 ![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/4d44d6ba-3366-42b7-9f7f-629de7ee67a6)
 
+## 블로그 정리
+https://velog.io/@geon_km/S3-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%8C%8C%EC%9D%BC-%EC%95%95%EC%B6%95Compressed%EC%9D%84-%ED%86%B5%ED%95%B4-%EC%B5%9C%EC%A0%81%ED%99%94
+
 
 ```java
     public static byte[] compressImage(byte[] data) {
