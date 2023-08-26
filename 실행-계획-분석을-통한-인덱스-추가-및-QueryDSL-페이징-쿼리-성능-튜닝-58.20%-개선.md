@@ -3,7 +3,7 @@
 ![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/44342159-77de-458b-912b-2174c7cf41d8)
 ![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/3c6818e5-bfb7-49ad-9253-3c460e6fa3d4)
 
-- 블로그
+## 블로그 정리
 https://velog.io/@geon_km/MySQL-Explain-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%B6%94%EA%B0%80-%EB%B0%8F-QueryDSL-%EC%BF%BC%EB%A6%AC-%ED%8A%9C%EB%8B%9D
 
 [문제점 및 이슈]
