@@ -47,46 +47,53 @@ API 응답은 자체적으로 어떤 정보인지 이해할 수 있어야 합니
     @GetMapping("/request/list")
     @ResponseStatus(HttpStatus.OK)
 
-    @PutMapping("/request")
+    @Operation(summary = "게시판 업데이트", description = "단일 게시판 업데이트 / ROLE_CUSTOM', 'ROLE_ADMIN")
+    @PostMapping("/request/{id}")
     @ResponseStatus(HttpStatus.OK)
 
-    @DeleteMapping("/request/{id}")
+    @Operation(summary = "게시판 삭제", description = "단일 게시판 삭제 / ROLE_CUSTOM', 'ROLE_ADMIN'")
+    @PostMapping("/request/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
  
+
 ```
 
 ## 리펙토링
 
 ```java
-@RequestMapping("/api/questions")
+    @RequestMapping("/api/request")
 
-    @Operation(summary = "문제 생성하기", description = "문제, 카테고리, List<선택>을 받아서 문제를 생성한다. / ROLE_ADMIN")
+    @Operation(summary = "게시판 문제 요청글 생성", description = "게시판 문제 요청글 생성. / ROLE_CUSTOM ")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
 
 
-    @Operation(summary = "대량 문제 생성하기", description = "List<문제, 카테고리, List<선택>>를 Request를 받아서 대량의 문제를 생성한다. / ROLE_ADMIN")
-    @PostMapping("/bulk")
-    @ResponseStatus(HttpStatus.CREATED)
- 
-
-    @Operation(summary = "단일 문제 탐색하기", description = "문제 아이디를 받아서 단일 문제 탐색하기 / PermitAll")
-    @GetMapping("/{questionId}")
-    @ResponseStatus(HttpStatus.OK)
-
-
-    @Operation(summary = "단일 문제에 대한 정답 선택하기", description = "4지선다 문제에 대해서 단일 문제 선택하기 / ROLE_CUSTOM', 'ROLE_ADMIN")
-    @PostMapping("/{questionId}/answer")
+    @Operation(summary = "게시글 상태 수정", description = "게시판 상태를 대기에서 승인으로 변경. / ROLE_ADMIN ")
+    @PutMapping("/approve")
     @ResponseStatus(HttpStatus.CREATED)
 
-    @Operation(summary = "전체 문제 탐색하기 (페이징)", description = "기본 10개의 사이즈를 가지는 전체 문제 페이징 / PermitAll")
-    @GetMapping
-    @PermitAll
+
+    @Operation(summary = "게시판 글 조회", description = "게시글 id를 이용해 게시글을 조회 / PermitAll")
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+
+    @Operation(summary = "내가 요청한 문제 조회", description = "내가 요청한 문제 조회 / ROLE_CUSTOM', 'ROLE_ADMIN")
+    @GetMapping("/member")
     @ResponseStatus(HttpStatus.OK)
 
 
-    @Operation(summary = "단일 회원의 문제 찾기", description = "단일 회원의 문제 5개의 사이즈를 가지는 문제 페이징 / ROLE_CUSTOM', 'ROLE_ADMIN")
-    @GetMapping("/my-questions")
+    @Operation(summary = "게시판 전체 리스트 조회", description = "게시판 전체 리스트 조회 / PermitAll")
+    @GetMapping("/requests")
     @ResponseStatus(HttpStatus.OK)
+
+
+    @Operation(summary = "게시판 업데이트", description = "단일 게시판 업데이트 / ROLE_CUSTOM', 'ROLE_ADMIN")
+    @PutMapping
+    @ResponseStatus(HttpStatus.OK)
+
+
+    @Operation(summary = "게시판 삭제", description = "단일 게시판 삭제 / ROLE_CUSTOM', 'ROLE_ADMIN'")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
 
 ```
