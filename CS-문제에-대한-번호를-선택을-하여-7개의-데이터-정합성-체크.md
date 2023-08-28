@@ -72,4 +72,94 @@
 
 ```
 
-- 
+### 서브 코드
+```java
+ @Override
+    @Transactional
+    public void findMemberAndMemberQuestionSuccess(Long memberId, Long questionId, ChoiceAnswerRequestDto choiceAnswerRequestDto) {
+
+        findByQuestionAboutMemberIdAndQuestionIdSuccess(memberId, questionId);
+        findByQuestionAboutMemberIdAndQuestionIdFail(memberId, questionId);
+
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new NotFoundMemberId(memberId));
+
+        Question question = questionRepository.findById(questionId)
+                .orElseThrow();
+
+
+        if (memberQuestionRepository.existsByMemberAndQuestionAndSuccess(memberId, questionId, choiceAnswerRequestDto.getChoiceNumber())) {
+            throw new existByMemberQuestionDataException(memberId, questionId, choiceAnswerRequestDto.getChoiceNumber());
+        }
+
+        member.addRankingPoint(choiceAnswerRequestDto);
+
+        memberQuestionRepository.save(MemberQuestion.builder()
+                .member(member)
+                .question(question)
+                .success(choiceAnswerRequestDto.getChoiceNumber())
+                .solveTime(choiceAnswerRequestDto.getTime())
+                .build());
+    }
+
+   
+    @Override
+    @Transactional
+    public void findMemberAndMemberQuestionFail(Long memberId, Long questionId, ChoiceAnswerRequestDto choiceAnswerRequestDto) {
+
+        findByQuestionAboutMemberIdAndQuestionIdSuccess(memberId, questionId);
+        findByQuestionAboutMemberIdAndQuestionIdFail(memberId, questionId);
+
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new NotFoundMemberId(memberId));
+
+        Question question = questionRepository.findById(questionId)
+                .orElseThrow();
+
+        if (memberQuestionRepository.existsByMemberAndQuestionAndFail(memberId, questionId, choiceAnswerRequestDto.getChoiceNumber())) {
+            throw new existByMemberQuestionDataException(memberId, questionId, choiceAnswerRequestDto.getChoiceNumber());
+        }
+
+        member.minusRankingPoint(member.getRankingPoint());
+
+        memberQuestionRepository.save(MemberQuestion.builder()
+                .member(member)
+                .question(question)
+                .fail(choiceAnswerRequestDto.getChoiceNumber())
+                .solveTime(choiceAnswerRequestDto.getTime())
+                .build());
+    }
+
+  @Override
+    @Transactional
+    public void findByQuestionAboutMemberIdAndQuestionIdFail(Long memberId, Long questionId) {
+        long count = memberQuestionRepository.countByMemberIdAndQuestionIdAndFailZero(memberId, questionId);
+        if (count != 0) {
+            Optional<MemberQuestion> questionOptional = memberQuestionRepository.findByQuestionAboutMemberIdAndQuestionId(memberId, questionId);
+            questionOptional.ifPresent(question -> memberQuestionRepository.deleteById(question.getId()));
+            questionOptional.orElseThrow(() -> new RuntimeException("MemberQuestion not found"));
+        }
+    }
+
+    @Override
+    public QuestionAnswerDto isCorrectAnswer(Long memberId, Long questionId, ChoiceAnswerRequestDto requestDto) {
+        boolean answer = memberQuestionRepository.existsByMemberAndQuestionAndSuccess(memberId, questionId, requestDto.getChoiceNumber());
+        return QuestionAnswerDto.builder()
+                .answer(answer)
+                .build();
+    }
+
+  @Query("SELECT COUNT(MQ) FROM MemberQuestion MQ " +
+            "WHERE MQ.member.id = :memberId " +
+            "AND MQ.question.id = :questionId " +
+            "AND MQ.success = 0")
+    long countByMemberIdAndQuestionIdAndSuccessZero(@Param("memberId") Long memberId,
+                                                    @Param("questionId") Long questionId);
+
+    @Query("SELECT COUNT(MQ) FROM MemberQuestion MQ " +
+            "WHERE MQ.member.id = :memberId " +
+            "AND MQ.question.id = :questionId " +
+            "AND MQ.fail = 0")
+    long countByMemberIdAndQuestionIdAndFailZero(@Param("memberId") Long memberId,
+                                                    @Param("questionId") Long questionId);
+```
