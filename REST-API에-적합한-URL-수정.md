@@ -41,9 +41,6 @@ API 응답은 자체적으로 어떤 정보인지 이해할 수 있어야 합니
 
 
     @Operation(summary = "게시판 전체 리스트 조회", description = "게시판 전체 리스트 조회")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "조회 성공")
-    })
     @GetMapping("/request/list")
     @ResponseStatus(HttpStatus.OK)
 
