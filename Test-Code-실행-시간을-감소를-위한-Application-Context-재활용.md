@@ -53,4 +53,7 @@ public abstract class ServiceTestBase {
     protected RefreshTokenService refreshTokenService;
 ```
 
+```java
+class MemberServiceImplTest extends ServiceTestBase
+```
 - 
