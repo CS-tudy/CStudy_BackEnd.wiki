@@ -178,6 +178,56 @@
 - 오답노트에서 MongoDB를 적용을 시켰다. 이에 대한 도입 근거는 [다음 블로그에 정리를 하였습니다.](https://velog.io/@geon_km/MongoDB-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EC%9E%85)
 - MongoDB를 Spring에서 이용하며 아직 미숙한 부분이 있어 많은 리펙토링이 필요성을 느낌
 
+![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/5563edc0-c01c-4c62-a147-4af1ba8f4239)
+
+
+- 사진을 보면 ReviewUser와 ReviewNote의 중복적인 데이터의 접근을 방지를 해야됩니다. 
+```java
+ boolean questionExistsInFailList = byName.getFailQuestion().stream()
+                .anyMatch(failQuestionId -> failQuestionId.equals(String.valueOf(questionId)));
+
+
+        boolean questionExistsInSuccessList = byName.getSuccessQuestion().stream()
+                .anyMatch(successQuestionId -> successQuestionId.equals(String.valueOf(questionId)));
+```
+- 다음과 같은 검증을 통해서 boolean 타입을 반환을 받아 중복적인 데이터를 검증을 합니다. 이후 다음과 같은 코드로 기존의 데이터를 삭제를 합니다.
+```java
+        if (questionExistsInSuccessList) {
+            List<String> successQuestion = byName.getSuccessQuestion();
+            successQuestion.removeIf(successQuestionId -> successQuestionId.equals(String.valueOf(questionId)));
+        } else if (questionExistsInFailList) {
+            List<String> failQuestion = byName.getFailQuestion();
+            failQuestion.removeIf(successQuestionId -> successQuestionId.equals(String.valueOf(questionId)));
+        }
+```
+- 위에 코드를 통하여 ReviewUser의 데이터 정합성을 맞출 수 있습니다.
+
+## MongoDB deleteById 오류
+```java
+if (questionExistsInFailList || questionExistsInSuccessList) {
+            ReviewNote match = byName.getReviewNotes().stream()
+                    .filter(reviewNote -> reviewNote.getQuestionId() == questionId)
+                    .findFirst().orElseThrow(() -> new RuntimeException("fds"));
+
+            ObjectId objectId = new ObjectId(match.getId());
+
+            log.info("id : {}", objectId);
+
+            reviewNoteRepository.deleteById(objectId.toString());
+        }
+```
+- 해당 코드를 통하여 ReviewNote의 데이터의 정합성을 맞출 수 있었습니다.
+- 하지만 처음에 deleteById를 하였을 때 MongoDB의 데이터가 삭제가 되지 않는 문제가 발생을 하였습니다.
+
+<BR/>
+
+- 오류의 원인은 MongoDB의 ID는 Object로 구성이 되어져 있습니다.
+- 기본적으로 Long 또는 String의 id를 삭제를 하였을 때 정확한 Id가 아니기 때문에 데이터의 삭제가 불가능 합니다.
+- 이를 해결하기 위해 ``ObjectId``를 이용을 하였습니다. 왜냐하면 MongoDB에 데이터는 json처럼 보이지만 실제로 저장이 되는 방식은 bson으로 압축이 되어 저장이 됩니다.
+- 이를 통하여 id를 Object로 BSON 형식으로 변환하여 삭제를 진행을 하였습니다.
+![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/02f67ea8-bd72-4b6b-ab0a-84493a949b9d)
+
+
 
 ```java
 @Override
