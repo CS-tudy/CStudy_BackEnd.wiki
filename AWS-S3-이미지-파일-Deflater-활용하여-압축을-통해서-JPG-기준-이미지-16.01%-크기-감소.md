@@ -21,6 +21,7 @@ sequenceDiagram
     S3-->>Server: 압축된 이미지 다운로드
     Server->>Server: 이미지 디코딩
     Server-->>Client: 이미지 전달
+    Client-->>사용자: 이미지 성공 처리
 ```
 
 ```java
