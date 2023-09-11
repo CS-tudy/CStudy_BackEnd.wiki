@@ -7,10 +7,12 @@ https://velog.io/@geon_km/S3-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%8C%8C%EC%9D%BC-%EC%
 
 ```mermaid
 sequenceDiagram
+    participant 사용자 as 사용자 
     participant Client as 클라이언트
     participant Server as 서버
     participant S3 as AWS S3
-
+    
+    사용자->>Client: 회원 이미지 업로드 클릭
     Client->>Server: 이미지 업로드 요청
     Server->>Server: 이미지 압축
     Server->>S3: 압축된 이미지 업로드
