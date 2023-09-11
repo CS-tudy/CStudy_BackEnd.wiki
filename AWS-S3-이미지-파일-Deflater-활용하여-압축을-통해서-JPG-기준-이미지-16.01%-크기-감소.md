@@ -1,5 +1,4 @@
 
-![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/f475b2cf-66d4-409a-9d73-af39b3ef5571)
 
 ![image](https://github.com/CS-tudy/CStudy_BackEnd/assets/103854287/4d44d6ba-3366-42b7-9f7f-629de7ee67a6)
 
