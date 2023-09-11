@@ -5,6 +5,7 @@
 ## 블로그 정리
 https://velog.io/@geon_km/S3-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%8C%8C%EC%9D%BC-%EC%95%95%EC%B6%95Compressed%EC%9D%84-%ED%86%B5%ED%95%B4-%EC%B5%9C%EC%A0%81%ED%99%94
 
+```mermaid
 sequenceDiagram
     participant Client as 클라이언트
     participant Server as 서버
@@ -18,6 +19,7 @@ sequenceDiagram
     S3-->>Server: 압축된 이미지 다운로드
     Server->>Server: 이미지 디코딩
     Server-->>Client: 이미지 전달
+```
 
 ```java
     public static byte[] compressImage(byte[] data) {
