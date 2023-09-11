@@ -5,30 +5,19 @@
 ## 블로그 정리
 https://velog.io/@geon_km/S3-%EC%9D%B4%EB%AF%B8%EC%A7%80-%ED%8C%8C%EC%9D%BC-%EC%95%95%EC%B6%95Compressed%EC%9D%84-%ED%86%B5%ED%95%B4-%EC%B5%9C%EC%A0%81%ED%99%94
 
-```mermaid
 sequenceDiagram
-  actor U as 사용자
-  participant C as Client
-  participant S as Server
-  participant A as Google Authorization Server
-  participant R as Google Resource Server
+    participant Client as 클라이언트
+    participant Server as 서버
+    participant S3 as AWS S3
 
-
-
-  U->>+C: Google 로그인 버튼 클릭
-  C->>-U: Google 로그인 페이지 노출
-  U->>+A: Google 로그인
-  A->>-C: Google 로그인 완료 후 등록된 URI 로 Redirect<br>파라미터로 Authorization Code 전달
-  C->>+S: Authorization Code 로 로그인 요청
-  S->>+A: Authorization Code 로<br>Google Access Token 요청
-  A->>-S: Google Access Token
-  S->>+R: Google Profile 정보<br>with Access Token
-  R->>-S: Google Profile 정보
-  S->>S: 첫 로그인이면 가입 처리
-  S->>-C: 사용자 ID 로 Access Token 발급
-  C->>C: Access Token 저장
-  C->>U: 로그인 성공 처리
-```
+    Client->>Server: 이미지 업로드 요청
+    Server->>Server: 이미지 압축
+    Server->>S3: 압축된 이미지 업로드
+    S3-->>Server: 업로드 성공 메시지
+    Server->>S3: 압축된 이미지 다운로드 요청
+    S3-->>Server: 압축된 이미지 다운로드
+    Server->>Server: 이미지 디코딩
+    Server-->>Client: 이미지 전달
 
 ```java
     public static byte[] compressImage(byte[] data) {
