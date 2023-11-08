@@ -5,6 +5,11 @@
 
 - https://pos04167.tistory.com/158
 
+[ 결론 ] 
+1. Service를 Mock으로 테스트를 하면 Repository를 변경하면 여러 개의 오류가 반환한다. ( 강하게 의존을 한다.)
+2. 이 문제를 해결하기 위해서는 DAO 즉 Repository의 테스트 코드를 검증하고 Service를 Classic 방식을 통해 테스트를 한다.
+3. Controller의 테스트는 HTTP 요청, 검증에서 책임, 주요 관심사를 분리하여 요청,검증을 분리
+
 
 [문제점 및 이슈]
 
